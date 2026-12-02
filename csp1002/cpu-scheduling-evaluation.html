@@ -1,0 +1,506 @@
+<html>
+
+<head>
+    <title>การประเมินอัลกอริทีมการจัดเวลาของซีพียู</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cosmo/bootstrap.min.css"
+        crossorigin="anonymous" />
+</head>
+
+<body>
+    <div class="container-fluid p-1">
+        <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9</h5>
+        <div class="row">
+            <div class="col-3">
+                <div class="card mb-2">
+                    <div class="card-header">โปรเซส</div>
+                    <div id="process-list" class="card-body p-1"></div>
+                </div>
+            </div>
+            <div class="col">
+
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between">
+                        <div>FCFS: Gantt Chart </div>
+                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                    </div>
+                    <div class="card-body bg-light p-1 d-flex align-items-center nonpreemptive-dropzones"
+                        data-zone-type="fcfs" style="min-height: 50px;" id="fcfs-gantt">
+                    </div>
+                    <div class="card-body p-1 d-flex border-top" id="fcfs-wait-time-panel"></div>
+                    <div class="ps-2 pe-2 input-group">
+                        <label class="input-group-text">เวลารอเฉลี่ย</label>
+                        <input class="form-control wait-time-avg-input" data-algorithm="fcfs" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between">
+                        <div>SJF: Gantt Chart </div>
+                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                    </div>
+                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="sjf"
+                        style="min-height: 50px;" id="sjf-gantt">
+                    </div>
+                    <div class="card-body p-1 d-flex border-top" id="sjf-wait-time-panel"></div>
+                    <div class="ps-2 pe-2 input-group">
+                        <label class="input-group-text">เวลารอเฉลี่ย</label>
+                        <input class="form-control wait-time-avg-input" data-algorithm="sjf" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header d-flex justify-content-between">
+                        <div>Priority: Gantt Chart </div>
+                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                    </div>
+                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
+                        data-zone-type="priority" style="min-height: 50px;" id="priority-gantt">
+                    </div>
+                    <div class="card-body p-1 d-flex border-top" id="priority-wait-time-panel"></div>
+                    <div class="ps-2 pe-2 input-group">
+                        <label class="input-group-text">เวลารอเฉลี่ย</label>
+                        <input class="form-control wait-time-avg-input" data-algorithm="priority" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                    </div>
+                </div>
+                <div class="card mb-3">
+                    <div class="card-header pt-1 pb-1 d-flex align-items-center justify-content-between">
+                        <div>RR: Gantt Chart </div>
+                        <div>
+                            <div class="input-group">
+                                <div class="input-group-text">Quantum Time</div>
+                                <input id="quantum-time-input" type="number" min="2" max="9" value="4" />
+                                <div class="input-group-text">u</div>
+                            </div>
+                        </div>
+                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                    </div>
+                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="rr"
+                        style="min-height: 50px;" id="rr-gantt">
+                    </div>
+                    <div class="card-body p-1 d-flex border-top" id="rr-wait-time-panel"></div>
+                    <div class="ps-2 pe-2 input-group">
+                        <label class="input-group-text">เวลารอเฉลี่ย</label>
+                        <input class="form-control wait-time-avg-input" data-algorithm="rr" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+        crossorigin="anonymous"></script>
+    <script type="text/javascript">
+        const STORAGE_KEY = "osProcessRandomizerData";
+        const processList = document.getElementById('process-list');
+        const fcfsGantt = document.getElementById('fcfs-gantt');
+        const fcfsWaitTimePanel = document.getElementById('fcfs-wait-time-panel');
+        const sjfGantt = document.getElementById('sjf-gantt');
+        const sjfWaitTimePanel = document.getElementById('sjf-wait-time-panel');
+        const priorityGantt = document.getElementById('priority-gantt');
+        const priorityWaitTimePanel = document.getElementById('priority-wait-time-panel');
+        const rrGantt = document.getElementById('rr-gantt');
+        const rrWaitTimePanel = document.getElementById('rr-wait-time-panel');
+        const draggingProcess = { pid: null };
+
+        const roundRobinGantt = {
+            reset() {
+                this.quantumTime = Number(document.getElementById('quantum-time-input').value) || 4;
+                this.numProcesses = processRandomizer.processes.length;
+                this.processRounder = Array.from({ length: this.numProcesses }, (_, i) => i + 1);
+                this.queuedTime = Object.fromEntries(this.processRounder.map(key => [key, 0]));
+                rrGantt.innerHTML = '';
+                this.roundIndex = 0;
+            },
+            schedule({ pid, burstTime, ...other }) {
+                const pTime = parseInt(burstTime);
+                if (this.processRounder.length == 0) {
+                    return null;
+                }
+                if (pid != this.currentPid()) {
+                    return null;
+                }
+                let remainingTime = pTime - (this.queuedTime[pid] + this.quantumTime);
+                let queuingTime = this.quantumTime;
+                if (remainingTime < 0) {
+                    queuingTime = pTime - this.queuedTime[pid];
+                    this.processRounder.splice(this.roundIndex, 1);
+                    remainingTime = 0;
+                } else {
+                    if (remainingTime === 0) {
+                        this.processRounder.splice(this.roundIndex, 1);
+                    } else {
+                        this.roundIndex++;
+                    }
+                }
+                if (this.roundIndex >= this.processRounder.length) {
+                    this.roundIndex = 0;
+                }
+                this.queuedTime[pid] += queuingTime;
+                return { pid: pid, order: Math.ceil(this.queuedTime[pid] / this.quantumTime), currentQueueTime: queuingTime, queuedTime: this.queuedTime[pid], remainingTime: remainingTime };
+            },
+            currentPid() {
+                return this.processRounder[this.roundIndex];
+            },
+            isSchedulable(pid) {
+                if (!this.processRounder.length) {
+                    return false;
+                }
+                if (this.currentPid() != pid) {
+                    return false;
+                }
+                return true;
+            },
+            setQuantumTime(quantumTime) {
+                this.quantumTime = quantumTime;
+                this.reset();
+            },
+            calculateWaitTimes() {
+                const waitTimes = {};
+                let totalRemainingTime = processRandomizer.processes.reduce((sum, p) => sum + p.burstTime, 0);
+                let processRemainingTimes = Object.fromEntries(processRandomizer.processes.map(p => [p.pid, p.burstTime]));
+                const tQuantum = this.quantumTime;
+                const processRounder = Array.from({ length: this.numProcesses }, (_, i) => i + 1);
+                
+                let timeLogs = [];
+                while (totalRemainingTime > 0) {
+                    for (const pid of processRounder) {
+                        if (processRemainingTimes[pid] > 0) {
+                            const timeSlice = Math.min(tQuantum, processRemainingTimes[pid]);
+                            timeLogs.push({ pid: pid, timeSlice: timeSlice });
+                            processRemainingTimes[pid] -= timeSlice;
+                            totalRemainingTime -= timeSlice;                         
+                        }
+                    }
+                }
+                for (const pid of processRounder) {
+                    // last index in timeLogs for this pid
+                    const lastIndex = timeLogs.map(log => log.pid).lastIndexOf(parseInt(pid));
+                    console.log("Calculating wait time for pid", pid);
+                    console.log("Last index in timeLogs for pid", lastIndex);
+                    if (lastIndex !== -1) {
+                        const lastLog = timeLogs[lastIndex];
+                        waitTimes[pid] = (waitTimes[pid] || 0) + (timeLogs.slice(0, lastIndex).filter(log => log.pid !== parseInt(pid)).reduce((sum, log) => sum + log.timeSlice, 0));
+                    }
+                }
+                return waitTimes;
+            }
+        }
+
+        const bg = ['bg-primary', 'bg-success', 'bg-danger', 'bg-warning', 'bg-info'];
+        const counter = {
+            createCounter: 0,
+            reset: () => this.counter = 0,
+            next: () => ++this.counter,
+        };
+        class Process {
+            constructor() {
+                this.pid = counter.next();
+                this.burstTime = Math.floor(Math.random() * 9) + 3;
+                this.arrival = 0;
+                this.fcfsOrder = this.pid;
+                this.priorty = Math.floor(Math.random() * 5) + 1;
+            }
+            getWidthPercent(totalBurstTime) {
+                const widthPercent = Math.floor(this.burstTime / totalBurstTime * 100.0) + '%';
+                return widthPercent;
+            }
+        }
+
+        const processRandomizer = {
+            processes: [],
+            random() {
+                this.numProcess = Math.floor(Math.random() * 3) + 3;
+                this.processes = [];
+                const sjfOrderMap = {};
+                counter.reset();
+
+                for (let index = 0; index < this.numProcess; index++) {
+                    const proc = new Process();
+                    this.processes.push(proc);
+                }
+
+                for (let index = 0; index < this.numProcess; index++) {
+                    const proc = this.processes[index];
+                    sjfOrderMap[proc.burstTime] = 0;
+                }
+
+                const processesMap = Object.fromEntries(this.processes.map(proc => [proc.pid, proc]));
+                const sjfOrderedList = this.processes.toSorted((a, b) => a.burstTime - b.burstTime || a.pid - b.pid);
+                for (let index = 0; index < sjfOrderedList.length; index++) {
+                    const element = sjfOrderedList[index];
+                    processesMap[element.pid].sjfOrder = index + 1;
+                }
+
+                const priorityOrderedList = this.processes.toSorted((a, b) => a.priorty - b.priorty || a.pid - b.pid);
+                for (let index = 0; index < priorityOrderedList.length; index++) {
+                    const element = priorityOrderedList[index];
+                    processesMap[element.pid].priorityOrder = index + 1;
+                }
+
+                this.totalBurstTime = this.processes.reduce((accumulator, current) => accumulator + current.burstTime, 0);
+                this.maxBurstTime = Math.max(...this.processes.map(proc => proc.burstTime));
+
+                processList.innerHTML = '';
+                fcfsGantt.innerHTML = '';
+                sjfGantt.innerHTML = '';
+                fcfsWaitTimePanel.innerHTML = '';
+                sjfWaitTimePanel.innerHTML = '';
+
+                for (const proc of this.processes) {
+                    const row = document.createElement('div');
+                    const label = document.createElement('div');
+                    label.style.display = "inline-block";
+                    label.style.minWidth = '70px';
+                    label.textContent = "P" + proc.pid + ": " + proc.burstTime + "μ: " + proc.priorty + "p";
+                    row.append(label);
+                    row.classList.add('d-flex');
+                    row.append(processRandomizer.createProcessCard(proc));
+                    processList.append(row);
+                    addWaitTimeInputs(proc);
+                }
+
+                const processCards = document.querySelectorAll('.nonpreemptive-process');
+
+                processCards.forEach(card => {
+                    card.addEventListener('dragstart', (e) => {
+                        draggingProcess.pid = e.target.id;
+                    });
+                });
+                roundRobinGantt.reset();
+                this.waitTimes = calculateProcessWaitTimes();
+            },
+            createProcessCard(proc) {
+                const div = document.createElement('div');
+                div.className = 'd-flex justify-content-between p-1';
+                div.style.display = 'inline-block';
+                div.style.width = proc.getWidthPercent(processRandomizer.maxBurstTime * 2);
+                div.draggable = true;
+                div.dataset.pid = proc.pid;
+                div.dataset.fcfsOrder = proc.fcfsOrder;
+                div.dataset.sjfOrder = proc.sjfOrder;
+                div.dataset.priorityOrder = proc.priorityOrder;
+                div.dataset.burstTime = proc.burstTime;
+
+                div.classList.add('nonpreemptive-process');
+                div.id = 'process-' + proc.pid;
+                div.classList.add('text-white', bg[proc.pid - 1], 'border', 'border-white');
+                div.innerHTML = `<div>P${proc.pid}</div><div class="process-time">${proc.burstTime}μ</div>`;
+                return div;
+            },
+            getProcess(pid) {
+                return this.processes.find(proc => proc.pid == pid);
+            }
+        }
+
+        function addWaitTimeInputs(proc) {
+            fcfsWaitTimePanel.append(createWaitTimeInput(proc.pid, 'fcfs', `fcfs-wait-time-${proc.pid}`));
+            sjfWaitTimePanel.append(createWaitTimeInput(proc.pid, 'sjf', `sjf-wait-time-${proc.pid}`));
+            priorityWaitTimePanel.append(createWaitTimeInput(proc.pid, 'priority', `priority-wait-time-${proc.pid}`));
+            rrWaitTimePanel.append(createWaitTimeInput(proc.pid, 'rr', `rr-wait-time-${proc.pid}`));
+        }
+
+        function createWaitTimeInput(pid, algorithm, inputId) {
+            const wtInputContainer = document.createElement('div');
+            wtInputContainer.classList.add('me-2');
+            wtInputContainer.innerHTML = `<div class="input-group"><label for="${inputId}" class="input-group-text">P${pid}:</label>
+                <input id="${inputId}" class="form-control wait-time-input" size="3" type="number" 
+                data-pid="${pid}" 
+                data-algorithm="${algorithm}"
+                step="1" min="0" placeholder="เวลารอรวม"/><div>`;
+            return wtInputContainer;
+        }
+
+        const nonpreemptiveDropzones = document.querySelectorAll('.nonpreemptive-dropzones');
+        nonpreemptiveDropzones.forEach(zone => {
+            zone.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                zone.classList.add('border', 'border-primary');
+            });
+            zone.addEventListener('dragleave', (e) => {
+                e.preventDefault();
+                zone.classList.remove('border', 'border-primary');
+            });
+            zone.addEventListener('drop', (e) => {
+                e.preventDefault();
+                zone.classList.remove('border', 'border-primary');
+                appendNompreemptiveProcess(zone, draggingProcess.pid);
+            });
+        });
+
+        function appendNompreemptiveProcess(zone, processElementId) {
+            const zoneType = zone.dataset.zoneType;
+            const cardId = `${zoneType}-${processElementId}`;
+            const processEl = document.getElementById(processElementId);
+            switch (zoneType) {
+                case 'fcfs':
+                case 'sjf':
+                    if (zone.querySelector(`#${cardId}`)) {
+                        showInvalidDrop(zone);
+                        return;
+                    } else {
+                        const lastElementChild = zone.lastElementChild;
+                        const scheduledCard = processEl.cloneNode(true);
+                        if (!lastElementChild) {
+                            if (zoneType === 'fcfs' && scheduledCard.dataset.fcfsOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                            if (zoneType === 'sjf' && scheduledCard.dataset.sjfOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                        } else {
+                            if (zoneType === 'fcfs' && scheduledCard.dataset.fcfsOrder - lastElementChild.dataset.fcfsOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                            if (zoneType === 'sjf' && scheduledCard.dataset.sjfOrder - lastElementChild.dataset.sjfOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                        }
+                        scheduledCard.id = cardId;
+                        scheduledCard.style.width = processRandomizer.getProcess(processEl.dataset.pid).getWidthPercent(processRandomizer.totalBurstTime);
+                        scheduledCard.draggable = false;
+                        zone.append(scheduledCard);
+                    }
+                    break;
+                case 'priority':
+                    if (zone.querySelector(`#${cardId}`)) {
+                        showInvalidDrop(zone);
+                        return;
+                    } else {
+                        const scheduledCard = processEl.cloneNode(true);
+                        const lastElementChild = zone.lastElementChild;
+                        if (!lastElementChild) {
+                            if (scheduledCard.dataset.priorityOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                        } else {
+                            if (scheduledCard.dataset.priorityOrder - lastElementChild.dataset.priorityOrder != 1) {
+                                showInvalidDrop(zone);
+                                return;
+                            }
+                        }
+                        scheduledCard.id = cardId;
+                        scheduledCard.style.width = processRandomizer.getProcess(processEl.dataset.pid).getWidthPercent(processRandomizer.totalBurstTime);
+                        scheduledCard.draggable = false;
+                        zone.append(scheduledCard);
+                    }
+                    break;
+                case 'rr':
+                    if (!roundRobinGantt.isSchedulable(processEl.dataset.pid)) {
+                        showInvalidDrop(zone);
+                        return;
+                    } else {
+                        const lastElementChild = zone.lastElementChild;
+                        const scheduledCard = processEl.cloneNode(true);
+                        const queuingInfo = roundRobinGantt.schedule(processEl.dataset);
+                        scheduledCard.id = cardId + "-" + queuingInfo.order;
+                        scheduledCard.draggable = false;
+                        const timeText = queuingInfo.currentQueueTime + 'μ';
+                        scheduledCard.querySelector('.process-time').textContent = timeText;
+                        scheduledCard.dataset.currentQueueTime = queuingInfo.currentQueueTime;
+                        scheduledCard.title = `P${scheduledCard.dataset.pid},${queuingInfo.order}: ${timeText}`;
+                        scheduledCard.style.width = queuingInfo.currentQueueTime / processRandomizer.totalBurstTime * 100 + '%';
+                        zone.append(scheduledCard);
+                    }
+                    break;
+                default:
+                    return;
+            }
+
+        }
+
+        function showInvalidDrop(zone) {
+            zone.classList.add('border', 'border-danger');
+            setTimeout(() => {
+                zone.classList.remove('border', 'border-danger');
+            }, 1000);
+            return;
+        }
+
+        const quantumTimeInput = document.getElementById('quantum-time-input');
+        quantumTimeInput.addEventListener('change', function () {
+            roundRobinGantt.setQuantumTime(parseInt(quantumTimeInput.value));
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            processRandomizer.random();
+        });
+
+        function calculateProcessWaitTimes() {
+            const waitTimes = {
+                fcfs: {},
+                sjf: {},
+                priority: {},
+                rr: {}
+            };
+            const fcfsProcesses = processRandomizer.processes.slice().sort((a, b) => a.fcfsOrder - b.fcfsOrder);
+            let waitTime = 0;
+            for (const process of fcfsProcesses) {
+                waitTimes.fcfs[process.pid] = waitTime;
+                waitTime += process.burstTime;
+            }
+
+            const sjfProcesses = processRandomizer.processes.slice().sort((a, b) => a.sjfOrder - b.sjfOrder);
+            waitTime = 0;
+            for (const process of sjfProcesses) {
+                waitTimes.sjf[process.pid] = waitTime;
+                waitTime += process.burstTime;
+            }
+
+            const priorityProcesses = processRandomizer.processes.slice().sort((a, b) => a.priorityOrder - b.priorityOrder);
+            waitTime = 0;
+            for (const process of priorityProcesses) {
+                waitTimes.priority[process.pid] = waitTime;
+                waitTime += process.burstTime;
+            }
+
+            waitTimes.rr = roundRobinGantt.calculateWaitTimes();
+            // calculate average wait times for each scheduling algorithm and rounded to 2 decimal places
+            for (const algo in waitTimes) {
+                const times = Object.values(waitTimes[algo]);
+                waitTimes[algo]['average'] = parseFloat((times.reduce((sum, t) => sum + t, 0) / times.length).toFixed(2));
+            }
+            return waitTimes;
+
+        }
+        document.addEventListener('change', function (e) {
+            // Handle changes to wait time inputs
+            if (e.target.classList.contains('wait-time-input')) {
+                console.log('Wait time input changed');
+                const waitInput = e.target;
+                const pid = waitInput.dataset.pid;
+                const algorithm = waitInput.dataset.algorithm;
+                const value = parseInt(waitInput.value);
+                if (!isNaN(value)) {
+                    // Update the corresponding wait time in the data structure
+                    const waitTimes = processRandomizer.waitTimes;
+                    if (waitTimes[algorithm][pid] === value) {
+                        waitInput.classList.add('is-valid');
+                    } else {
+                        waitInput.classList.remove('is-valid');
+                    }
+                }
+            }
+            // Handle changes to average wait time inputs
+            if (e.target.classList.contains('wait-time-avg-input')) {
+                console.log('Wait time average input changed');
+                const waitInput = e.target;
+                const algorithm = waitInput.dataset.algorithm;
+                const value = parseFloat(waitInput.value);
+                if (!isNaN(value)) {
+                    const waitTimes = processRandomizer.waitTimes;
+                    if (waitTimes[algorithm]['average'] === value) {
+                        waitInput.classList.add('is-valid');
+                    } else {
+                        waitInput.classList.remove('is-valid');
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
