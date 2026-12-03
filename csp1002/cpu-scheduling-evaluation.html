@@ -1,5 +1,28 @@
-<html>
+<!--
+MIT License
 
+Copyright (c) 2026 Jessada Wiriyakul
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
+<!DOCTYPE html>
+<html>
 <head>
     <title>การประเมินอัลกอริทีมการจัดเวลาของซีพียู</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cosmo/bootstrap.min.css"
@@ -474,13 +497,14 @@
                 const pid = waitInput.dataset.pid;
                 const algorithm = waitInput.dataset.algorithm;
                 const value = parseInt(waitInput.value);
+                waitInput.classList.remove('is-valid', 'is-invalid');
                 if (!isNaN(value)) {
                     // Update the corresponding wait time in the data structure
                     const waitTimes = processRandomizer.waitTimes;
                     if (waitTimes[algorithm][pid] === value) {
                         waitInput.classList.add('is-valid');
                     } else {
-                        waitInput.classList.remove('is-valid');
+                        waitInput.classList.add('is-invalid');
                     }
                 }
             }
@@ -490,12 +514,13 @@
                 const waitInput = e.target;
                 const algorithm = waitInput.dataset.algorithm;
                 const value = parseFloat(waitInput.value);
+                waitInput.classList.remove('is-valid', 'is-invalid');
                 if (!isNaN(value)) {
                     const waitTimes = processRandomizer.waitTimes;
                     if (waitTimes[algorithm]['average'] === value) {
                         waitInput.classList.add('is-valid');
                     } else {
-                        waitInput.classList.remove('is-valid');
+                        waitInput.classList.add('is-invalid');
                     }
                 }
             }
