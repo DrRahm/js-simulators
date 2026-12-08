@@ -13,16 +13,19 @@
 <body>
     <div class="container-fluid">
         <div class="pt-3 pb-3">
-            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9.11</h5>
+            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9.12</h5>
             <div class="row">
                 <div class="col-3">
                     <div class="card mb-2  sticky-top">
                         <div class="card-header">โปรเซส</div>
                         <div id="process-list" class="card-body p-1"></div>
+                        <div class="card-footer">
+                            <div><b>CB</b> = CPU Burst (เวลาที่โปรเซสใช้ซีพียู)</div>
+                            <div><b>p</b> = Priority (ลำดับความสำคัญของโปรเซส)</div>
+                        </div>
                     </div>
                 </div>
                 <div class="col">
-
                     <div class="card mb-3">
                         <div class="card-header d-flex justify-content-between">
                             <div>FCFS: Gantt Chart </div>
@@ -31,6 +34,7 @@
                         <div class="card-body bg-light p-1 d-flex align-items-center nonpreemptive-dropzones"
                             data-zone-type="fcfs" style="min-height: 50px;" id="fcfs-gantt">
                         </div>
+                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
                         <div class="card-body p-1 d-flex border-top" id="fcfs-wait-time-panel"></div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
@@ -47,6 +51,7 @@
                             data-zone-type="sjf" style="min-height: 50px;" id="sjf-gantt">
                         </div>
                         <div class="card-body p-1 d-flex border-top" id="sjf-wait-time-panel"></div>
+                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="sjf" type="number" min="0"
@@ -62,6 +67,7 @@
                             data-zone-type="priority" style="min-height: 50px;" id="priority-gantt">
                         </div>
                         <div class="card-body p-1 d-flex border-top" id="priority-wait-time-panel"></div>
+                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="priority" type="number"
@@ -83,6 +89,7 @@
                         <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="rr"
                             style="min-height: 50px;" id="rr-gantt">
                         </div>
+                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
                         <div class="card-body p-1 d-flex border-top" id="rr-wait-time-panel"></div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
