@@ -2,6 +2,7 @@
 <!-- SPDX-FileCopyrightText: 2026 Jessada Wiriyakul <jessada.wiri@crru.ac.th> -->
 <!-- SPDX-License-Identifier: MIT -->
 <html>
+
 <head>
     <title>การประเมินอัลกอริทีมการจัดเวลาของซีพียู</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cosmo/bootstrap.min.css"
@@ -11,80 +12,85 @@
 
 <body>
     <div class="container-fluid">
-        <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9</h5>
-        <div class="row">
-            <div class="col-3">
-                <div class="card mb-2  sticky-top">
-                    <div class="card-header">โปรเซส</div>
-                    <div id="process-list" class="card-body p-1"></div>
+        <div class="pt-3 pb-3">
+            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9</h5>
+            <div class="row">
+                <div class="col-3">
+                    <div class="card mb-2  sticky-top">
+                        <div class="card-header">โปรเซส</div>
+                        <div id="process-list" class="card-body p-1"></div>
+                    </div>
                 </div>
-            </div>
-            <div class="col">
+                <div class="col">
 
-                <div class="card mb-3">
-                    <div class="card-header d-flex justify-content-between">
-                        <div>FCFS: Gantt Chart </div>
-                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
-                    </div>
-                    <div class="card-body bg-light p-1 d-flex align-items-center nonpreemptive-dropzones"
-                        data-zone-type="fcfs" style="min-height: 50px;" id="fcfs-gantt">
-                    </div>
-                    <div class="card-body p-1 d-flex border-top" id="fcfs-wait-time-panel"></div>
-                    <div class="ps-2 pe-2 input-group">
-                        <label class="input-group-text">เวลารอเฉลี่ย</label>
-                        <input class="form-control wait-time-avg-input" data-algorithm="fcfs" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
-                    </div>
-                </div>
-                <div class="card mb-3">
-                    <div class="card-header d-flex justify-content-between">
-                        <div>SJF: Gantt Chart </div>
-                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
-                    </div>
-                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="sjf"
-                        style="min-height: 50px;" id="sjf-gantt">
-                    </div>
-                    <div class="card-body p-1 d-flex border-top" id="sjf-wait-time-panel"></div>
-                    <div class="ps-2 pe-2 input-group">
-                        <label class="input-group-text">เวลารอเฉลี่ย</label>
-                        <input class="form-control wait-time-avg-input" data-algorithm="sjf" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
-                    </div>
-                </div>
-                <div class="card mb-3">
-                    <div class="card-header d-flex justify-content-between">
-                        <div>Priority: Gantt Chart </div>
-                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
-                    </div>
-                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
-                        data-zone-type="priority" style="min-height: 50px;" id="priority-gantt">
-                    </div>
-                    <div class="card-body p-1 d-flex border-top" id="priority-wait-time-panel"></div>
-                    <div class="ps-2 pe-2 input-group">
-                        <label class="input-group-text">เวลารอเฉลี่ย</label>
-                        <input class="form-control wait-time-avg-input" data-algorithm="priority" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
-                    </div>
-                </div>
-                <div class="card mb-3">
-                    <div class="card-header pt-1 pb-1 d-flex align-items-center justify-content-between">
-                        <div>RR: Gantt Chart </div>
-                        <div>
-                            <div class="input-group">
-                                <div class="input-group-text">Quantum Time</div>
-                                <input id="quantum-time-input" type="number" min="2" max="9" value="4" />
-                                <div class="input-group-text">u</div>
-                            </div>
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <div>FCFS: Gantt Chart </div>
+                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
                         </div>
-                        <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        <div class="card-body bg-light p-1 d-flex align-items-center nonpreemptive-dropzones"
+                            data-zone-type="fcfs" style="min-height: 50px;" id="fcfs-gantt">
+                        </div>
+                        <div class="card-body p-1 d-flex border-top" id="fcfs-wait-time-panel"></div>
+                        <div class="ps-2 pe-2 input-group">
+                            <label class="input-group-text">เวลารอเฉลี่ย</label>
+                            <input class="form-control wait-time-avg-input" data-algorithm="fcfs" type="number" min="0"
+                                placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                        </div>
                     </div>
-                    <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="rr"
-                        style="min-height: 50px;" id="rr-gantt">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <div>SJF: Gantt Chart </div>
+                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        </div>
+                        <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
+                            data-zone-type="sjf" style="min-height: 50px;" id="sjf-gantt">
+                        </div>
+                        <div class="card-body p-1 d-flex border-top" id="sjf-wait-time-panel"></div>
+                        <div class="ps-2 pe-2 input-group">
+                            <label class="input-group-text">เวลารอเฉลี่ย</label>
+                            <input class="form-control wait-time-avg-input" data-algorithm="sjf" type="number" min="0"
+                                placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                        </div>
                     </div>
-                    <div class="card-body p-1 d-flex border-top" id="rr-wait-time-panel"></div>
-                    <div class="ps-2 pe-2 input-group">
-                        <label class="input-group-text">เวลารอเฉลี่ย</label>
-                        <input class="form-control wait-time-avg-input" data-algorithm="rr" type="number" min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                    <div class="card mb-3">
+                        <div class="card-header d-flex justify-content-between">
+                            <div>Priority: Gantt Chart </div>
+                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        </div>
+                        <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
+                            data-zone-type="priority" style="min-height: 50px;" id="priority-gantt">
+                        </div>
+                        <div class="card-body p-1 d-flex border-top" id="priority-wait-time-panel"></div>
+                        <div class="ps-2 pe-2 input-group">
+                            <label class="input-group-text">เวลารอเฉลี่ย</label>
+                            <input class="form-control wait-time-avg-input" data-algorithm="priority" type="number"
+                                min="0" placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                        </div>
+                    </div>
+                    <div class="card mb-3">
+                        <div class="card-header pt-1 pb-1 d-flex align-items-center justify-content-between">
+                            <div>RR: Gantt Chart </div>
+                            <div>
+                                <div class="input-group">
+                                    <div class="input-group-text">Quantum Time</div>
+                                    <input id="quantum-time-input" type="number" min="2" max="9" value="4" />
+                                    <div class="input-group-text">u</div>
+                                </div>
+                            </div>
+                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        </div>
+                        <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="rr"
+                            style="min-height: 50px;" id="rr-gantt">
+                        </div>
+                        <div class="card-body p-1 d-flex border-top" id="rr-wait-time-panel"></div>
+                        <div class="ps-2 pe-2 input-group">
+                            <label class="input-group-text">เวลารอเฉลี่ย</label>
+                            <input class="form-control wait-time-avg-input" data-algorithm="rr" type="number" min="0"
+                                placeholder="ตอบเป็นทศนิยม 2 ตำแหน่ง ปัดเศษแบบปกติ">
+                        </div>
                     </div>
                 </div>
-
             </div>
         </div>
     </div>
@@ -162,7 +168,7 @@
                 let processRemainingTimes = Object.fromEntries(processRandomizer.processes.map(p => [p.pid, p.burstTime]));
                 const tQuantum = this.quantumTime;
                 const processRounder = Array.from({ length: this.numProcesses }, (_, i) => i + 1);
-                
+
                 let timeLogs = [];
                 while (totalRemainingTime > 0) {
                     for (const pid of processRounder) {
@@ -170,7 +176,7 @@
                             const timeSlice = Math.min(tQuantum, processRemainingTimes[pid]);
                             timeLogs.push({ pid: pid, timeSlice: timeSlice });
                             processRemainingTimes[pid] -= timeSlice;
-                            totalRemainingTime -= timeSlice;                         
+                            totalRemainingTime -= timeSlice;
                         }
                     }
                 }
