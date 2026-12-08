@@ -13,15 +13,15 @@
 <body>
     <div class="container-fluid">
         <div class="pt-3 pb-3">
-            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9.13</h5>
+            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9.14</h5>
             <div class="row">
                 <div class="col-3">
                     <div class="card mb-2  sticky-top">
                         <div class="card-header">โปรเซส</div>
                         <div id="process-list" class="card-body p-1"></div>
-                        <div class="card-footer">
-                            <div><b>CB</b> = CPU Burst (เวลาที่โปรเซสใช้ซีพียู)</div>
-                            <div><b>p</b> = Priority (ลำดับความสำคัญของโปรเซส)</div>
+                        <div class="card-footer p-2">
+                            <div><b class="text-info">CB</b> = CPU Burst <small>(เวลาที่โปรเซสใช้ซีพียู)</small></div>
+                            <div><b class="text-danger">p</b> = Priority <small>(ลำดับความสำคัญของโปรเซส)</small></div>
                         </div>
                     </div>
                 </div>
@@ -264,10 +264,10 @@
                 for (const proc of this.processes) {
                     const row = document.createElement('div');
                     const label = document.createElement('div');
-                    label.style.minWidth = '70px';
-                    label.textContent = "P" + proc.pid + ": CB=" + proc.burstTime + "μ, p=" + proc.priorty + " ";
+                    label.style.minWidth = '125px';
+                    label.innerHTML = `P${proc.pid}: <b class="text-info">CB=${proc.burstTime}μ</b>, <b class="text-danger">p=${proc.priorty}</b>&nbsp;&nbsp;`;
                     row.append(label);
-                    row.classList.add('d-flex');
+                    row.classList.add('d-flex', 'align-items-center');
                     row.append(processRandomizer.createProcessCard(proc));
                     processList.append(row);
                     addWaitTimeInputs(proc);
