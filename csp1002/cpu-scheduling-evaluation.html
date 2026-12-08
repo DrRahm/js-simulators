@@ -6,6 +6,8 @@
     <title>การประเมินอัลกอริทีมการจัดเวลาของซีพียู</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cosmo/bootstrap.min.css"
         crossorigin="anonymous" />
+    <!-- Viewport meta tag for responsive design -->
+    <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 
 <body>
@@ -13,7 +15,7 @@
         <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9</h5>
         <div class="row">
             <div class="col-3">
-                <div class="card mb-2">
+                <div class="card mb-2  sticky-top">
                     <div class="card-header">โปรเซส</div>
                     <div id="process-list" class="card-body p-1"></div>
                 </div>
@@ -250,9 +252,8 @@
                 for (const proc of this.processes) {
                     const row = document.createElement('div');
                     const label = document.createElement('div');
-                    label.style.display = "inline-block";
                     label.style.minWidth = '70px';
-                    label.textContent = "P" + proc.pid + ": " + proc.burstTime + "μ: " + proc.priorty + "p";
+                    label.textContent = "P" + proc.pid + ": CB=" + proc.burstTime + "μ, p=" + proc.priorty + " ";
                     row.append(label);
                     row.classList.add('d-flex');
                     row.append(processRandomizer.createProcessCard(proc));
