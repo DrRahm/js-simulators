@@ -14,7 +14,7 @@
 <body>
     <div class="container-fluid">
         <div class="pt-3 pb-3">
-            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v1.0.0</h5>
+            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v1.0.1</h5>
             <div class="row">
                 <div class="col-4">
                     <div class="card mb-2  sticky-top">
@@ -437,7 +437,7 @@
         function createWaitTimeInput(pid, algorithm, inputId) {
             const wtInputContainer = document.createElement('div');
             wtInputContainer.classList.add('me-2');
-            wtInputContainer.innerHTML = `<div class="input-group mb-1"><label for="${inputId}" class="input-group-text">P${pid}:</label>
+            wtInputContainer.innerHTML = `<div class="input-group mb-1"><label for="${inputId}" class="input-group-text ${bg[(pid - 1) % bg.length]} text-white">P${pid}:</label>
                 <input id="${inputId}" class="form-control wait-time-input" size="3" type="number" 
                 data-pid="${pid}" 
                 data-algorithm="${algorithm}"
