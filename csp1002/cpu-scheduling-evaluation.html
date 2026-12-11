@@ -5,20 +5,46 @@
 
 <head>
     <title>การประเมินอัลกอริทีมการจัดเวลาของซีพียู</title>
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@4.5.2/dist/cosmo/bootstrap.min.css"
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/cosmo/bootstrap.min.css"
         crossorigin="anonymous" />
     <!-- Viewp-->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 </head>
 
 <body>
     <div class="container-fluid">
         <div class="pt-3 pb-3">
-            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v0.9.15</h5>
+            <h5 class="mb-3">การประเมินอัลกอริทีมการจัดเวลาของซีพียู v1.0.0</h5>
             <div class="row">
-                <div class="col-3">
+                <div class="col-4">
                     <div class="card mb-2  sticky-top">
-                        <div class="card-header">โปรเซส</div>
-                        <div id="process-list" class="card-body p-1"></div>
+                        <div class="card-header d-flex justify-content-between align-items-center p-1 pb-1">
+                            <div>โปรเซส</div>
+                            <div class="btn-group">
+                                <button id="remove-process" class="btn btn-sm btn-outline-primary" title="ลบโปรเซส"><i
+                                        class="bi bi-dash"></i></button>
+                                <button id="add-process" class="btn btn-sm btn-outline-primary" title="เพิ่มโปรเซส"><i
+                                        class="bi bi-plus"></i></button>
+                            </div>
+                        </div>
+                        <div class="card-body p-0">
+                            <table class="table table-sm table-bordered mb-0">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">ID</th>
+                                        <th class="text-info text-center">CB</th>
+                                        <th class="text-danger text-center">p</th>
+                                        <th width="80%">Process</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="process-list-body">
+                                </tbody>
+                            </table>
+
+                        </div>
+                        <div id="process-list" class="card-body p-1">
+
+                        </div>
                         <div class="card-footer p-2">
                             <div><b class="text-info">CB</b> = CPU Burst <small>(เวลาที่โปรเซสใช้ซีพียู)</small></div>
                             <div><b class="text-danger">p</b> = Priority <small>(ลำดับความสำคัญของโปรเซส)</small></div>
@@ -27,15 +53,25 @@
                 </div>
                 <div class="col">
                     <div class="card mb-3">
-                        <div class="card-header d-flex justify-content-between">
-                            <div>FCFS: Gantt Chart </div>
-                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold text-primary">FCFS: Gantt Chart </div>
+                                <small class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</small>
+                            </div>
+                            <div>
+                                <h5 class="text-danger" title="จำนวนครั้งที่ทำผิด"><i class="bi bi-x-circle me-1"></i>
+                                    <span id="fcfs-wrong-counter" class="wrong-counter">0</span>
+                                </h5>
+                            </div>
                         </div>
-                        <div class="card-body bg-light p-1 d-flex align-items-center nonpreemptive-dropzones"
+                        <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
                             data-zone-type="fcfs" style="min-height: 50px;" id="fcfs-gantt">
                         </div>
-                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
-                        <div class="card-body p-1 d-flex border-top" id="fcfs-wait-time-panel"></div>
+                        <div class="card-body p-1 bg-light d-flex border-top text-info">
+                            กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส
+                            เพื่อตรวจสอบความเข้าใจ</div>
+                        <div class="card-body p-1 d-flex flex-wrap text-nowrap border-top" id="fcfs-wait-time-panel">
+                        </div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="fcfs" type="number" min="0"
@@ -43,15 +79,25 @@
                         </div>
                     </div>
                     <div class="card mb-3">
-                        <div class="card-header d-flex justify-content-between">
-                            <div>SJF: Gantt Chart </div>
-                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold text-primary">SJF: Gantt Chart </div>
+                                <small class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</small>
+                            </div>
+                            <div>
+                                <h5 class="text-danger" title="จำนวนครั้งที่ทำผิด"><i class="bi bi-x-circle me-1"></i>
+                                    <span id="sjf-wrong-counter" class="wrong-counter">0</span>
+                                </h5>
+                            </div>
                         </div>
                         <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
                             data-zone-type="sjf" style="min-height: 50px;" id="sjf-gantt">
                         </div>
-                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
-                        <div class="card-body p-1 d-flex border-top" id="sjf-wait-time-panel"></div>
+                        <div class="card-body p-1 bg-light d-flex border-top text-info">
+                            กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส
+                            เพื่อตรวจสอบความเข้าใจ</div>
+                        <div class="card-body p-1 d-flex flex-wrap text-nowrap border-top" id="sjf-wait-time-panel">
+                        </div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="sjf" type="number" min="0"
@@ -59,15 +105,25 @@
                         </div>
                     </div>
                     <div class="card mb-3">
-                        <div class="card-header d-flex justify-content-between">
-                            <div>Priority: Gantt Chart </div>
-                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <div>
+                                <div class="fw-bold text-primary">Priority: Gantt Chart </div>
+                                <small class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</small>
+                            </div>
+                            <div>
+                                <h5 class="text-danger" title="จำนวนครั้งที่ทำผิด"><i class="bi bi-x-circle me-1"></i>
+                                    <span id="priority-wrong-counter" class="wrong-counter">0</span>
+                                </h5>
+                            </div>
                         </div>
                         <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones"
                             data-zone-type="priority" style="min-height: 50px;" id="priority-gantt">
                         </div>
-                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
-                        <div class="card-body p-1 d-flex border-top" id="priority-wait-time-panel"></div>
+                        <div class="card-body p-1 bg-light d-flex border-top text-info">
+                            กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส
+                            เพื่อตรวจสอบความเข้าใจ</div>
+                        <div class="card-body p-1 d-flex flex-wrap text-nowrap border-top"
+                            id="priority-wait-time-panel"></div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="priority" type="number"
@@ -76,21 +132,33 @@
                     </div>
                     <div class="card mb-3">
                         <div class="card-header pt-1 pb-1 d-flex align-items-center justify-content-between">
-                            <div>RR: Gantt Chart </div>
                             <div>
-                                <div class="input-group">
-                                    <div class="input-group-text">Quantum Time</div>
-                                    <input id="quantum-time-input" type="number" min="1" max="9" value="4" />
-                                    <div class="input-group-text">u</div>
+                                <div class="d-flex align-items-center">
+                                    <div class="fw-bold text-primary me-3">RR: Gantt Chart </div>
+                                    <div>
+                                        <div class="input-group flex-nowrap">
+                                            <div class="input-group-text">Quantum Time</div>
+                                            <input id="quantum-time-input" type="number" min="1" max="9" value="4" />
+                                            <div class="input-group-text">u</div>
+                                        </div>
+                                    </div>
                                 </div>
+                                <small class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</small>
                             </div>
-                            <div class="text-info">ลากโปรเซสวางด้านช่องด้านล่างนี้เพื่อจัดเวลาซีพียู</div>
+                            <div>
+                                <h5 class="text-danger" title="จำนวนครั้งที่ทำผิด"><i class="bi bi-x-circle me-1"></i>
+                                    <span id="rr-wrong-counter" class="wrong-counter">0</span>
+                                </h5>
+                            </div>
                         </div>
                         <div class="card-body p-1 d-flex align-items-center nonpreemptive-dropzones" data-zone-type="rr"
                             style="min-height: 50px;" id="rr-gantt">
                         </div>
-                        <div class="card-body p-1 d-flex border-top text-info">กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส เพื่อตรวจสอบความเข้าใจ</div>
-                        <div class="card-body p-1 d-flex border-top" id="rr-wait-time-panel"></div>
+                        <div class="card-body p-1 bg-light d-flex border-top text-info">
+                            กรอกคำตอบเวลารอเฉลี่ยของแต่ละโปรเซส
+                            เพื่อตรวจสอบความเข้าใจ</div>
+                        <div class="card-body p-1 d-flex flex-wrap text-nowrap border-top" id="rr-wait-time-panel">
+                        </div>
                         <div class="ps-2 pe-2 input-group">
                             <label class="input-group-text">เวลารอเฉลี่ย</label>
                             <input class="form-control wait-time-avg-input" data-algorithm="rr" type="number" min="0"
@@ -101,12 +169,13 @@
             </div>
         </div>
     </div>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
-        integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
         crossorigin="anonymous"></script>
+
+
     <script type="text/javascript">
         const STORAGE_KEY = "osProcessRandomizerData";
-        const processList = document.getElementById('process-list');
+        const processListBody = document.getElementById('process-list-body');
         const fcfsGantt = document.getElementById('fcfs-gantt');
         const fcfsWaitTimePanel = document.getElementById('fcfs-wait-time-panel');
         const sjfGantt = document.getElementById('sjf-gantt');
@@ -190,8 +259,6 @@
                 for (const pid of processRounder) {
                     // last index in timeLogs for this pid
                     const lastIndex = timeLogs.map(log => log.pid).lastIndexOf(parseInt(pid));
-                    console.log("Calculating wait time for pid", pid);
-                    console.log("Last index in timeLogs for pid", lastIndex);
                     if (lastIndex !== -1) {
                         const lastLog = timeLogs[lastIndex];
                         waitTimes[pid] = (waitTimes[pid] || 0) + (timeLogs.slice(0, lastIndex).filter(log => log.pid !== parseInt(pid)).reduce((sum, log) => sum + log.timeSlice, 0));
@@ -200,12 +267,13 @@
                 return waitTimes;
             }
         }
-
+        // list of 10 bg colors
         const bg = ['bg-primary', 'bg-success', 'bg-danger', 'bg-warning', 'bg-info'];
         const counter = {
             createCounter: 0,
             reset: () => this.counter = 0,
             next: () => ++this.counter,
+            decrement: () => --this.counter
         };
         class Process {
             constructor() {
@@ -223,16 +291,56 @@
 
         const processRandomizer = {
             processes: [],
+            updateCpuBurst(inputElement) {
+                const pid = parseInt(inputElement.closest('tr').dataset.pid);
+                const proc = this.processes.find(p => p.pid === pid);
+                if (proc) {
+                    proc.burstTime = parseInt(inputElement.value);
+                }
+                this.updateUi();
+            },
+            updatePriority(inputElement) {
+                const pid = parseInt(inputElement.closest('tr').dataset.pid);
+                const proc = this.processes.find(p => p.pid === pid);
+                if (proc) {
+                    proc.priorty = parseInt(inputElement.value);
+                }
+                this.updateUi();
+            },
             random() {
                 this.numProcess = Math.floor(Math.random() * 3) + 3;
                 this.processes = [];
-                const sjfOrderMap = {};
                 counter.reset();
 
                 for (let index = 0; index < this.numProcess; index++) {
                     const proc = new Process();
                     this.processes.push(proc);
                 }
+
+                this.updateUi();
+            },
+            addProcess() {
+                // max 10
+                if (this.numProcess < 10) {
+                    const proc = new Process();
+                    this.processes.push(proc);
+                    this.numProcess++;
+                    this.updateUi();
+                }
+            },
+            removeProcess() {
+                // remove the last process
+                if (this.numProcess > 0) {
+                    this.processes.pop();
+                    this.numProcess--;
+                    counter.decrement();
+                    this.updateUi();
+                }
+            },
+            updateUi() {
+                // reset wrong counters
+                document.querySelectorAll('.wrong-counter').forEach(el => el.textContent = '0');
+                const sjfOrderMap = {};
 
                 for (let index = 0; index < this.numProcess; index++) {
                     const proc = this.processes[index];
@@ -255,21 +363,34 @@
                 this.totalBurstTime = this.processes.reduce((accumulator, current) => accumulator + current.burstTime, 0);
                 this.maxBurstTime = Math.max(...this.processes.map(proc => proc.burstTime));
 
-                processList.innerHTML = '';
                 fcfsGantt.innerHTML = '';
                 sjfGantt.innerHTML = '';
+                priorityGantt.innerHTML = '';
+                rrGantt.innerHTML = '';
                 fcfsWaitTimePanel.innerHTML = '';
                 sjfWaitTimePanel.innerHTML = '';
+                priorityWaitTimePanel.innerHTML = '';
+                rrWaitTimePanel.innerHTML = '';
+
+
+                processListBody.innerHTML = '';
 
                 for (const proc of this.processes) {
                     const row = document.createElement('div');
                     const label = document.createElement('div');
                     label.style.minWidth = '125px';
-                    label.innerHTML = `P${proc.pid}: <b class="text-info">CB=${proc.burstTime}μ</b>, <b class="text-danger">p=${proc.priorty}</b>&nbsp;&nbsp;`;
-                    row.append(label);
-                    row.classList.add('d-flex', 'align-items-center');
-                    row.append(processRandomizer.createProcessCard(proc));
-                    processList.append(row);
+                    const tr = document.createElement('tr');
+                    tr.dataset.pid = proc.pid;
+                    tr.innerHTML = `
+                        <td>${proc.pid}</td>
+                        <td><input type="number" value="${proc.burstTime}" step="1" style="width: 50px;" class="form-control form-control-sm cpu-burst-input" /></td>
+                        <td><input type="number" value="${proc.priorty}" step="1" style="width: 50px;" class="form-control form-control-sm priority-input" /></td>
+                    `;
+                    processTd = document.createElement('td');
+                    processTd.append(processRandomizer.createProcessCard(proc));
+                    tr.append(processTd);
+                    processListBody.append(tr);
+
                     addWaitTimeInputs(proc);
                 }
 
@@ -287,7 +408,7 @@
                 const div = document.createElement('div');
                 div.className = 'd-flex justify-content-between p-1';
                 div.style.display = 'inline-block';
-                div.style.width = proc.getWidthPercent(processRandomizer.maxBurstTime * 2);
+                div.style.width = proc.getWidthPercent(processRandomizer.maxBurstTime);
                 div.draggable = true;
                 div.dataset.pid = proc.pid;
                 div.dataset.fcfsOrder = proc.fcfsOrder;
@@ -297,7 +418,7 @@
 
                 div.classList.add('nonpreemptive-process');
                 div.id = 'process-' + proc.pid;
-                div.classList.add('text-white', bg[proc.pid - 1], 'border', 'border-white');
+                div.classList.add('text-white', bg[(proc.pid - 1) % bg.length], 'border', 'border-white');
                 div.innerHTML = `<div>P${proc.pid}</div><div class="process-time">${proc.burstTime}μ</div>`;
                 return div;
             },
@@ -316,10 +437,11 @@
         function createWaitTimeInput(pid, algorithm, inputId) {
             const wtInputContainer = document.createElement('div');
             wtInputContainer.classList.add('me-2');
-            wtInputContainer.innerHTML = `<div class="input-group"><label for="${inputId}" class="input-group-text">P${pid}:</label>
+            wtInputContainer.innerHTML = `<div class="input-group mb-1"><label for="${inputId}" class="input-group-text">P${pid}:</label>
                 <input id="${inputId}" class="form-control wait-time-input" size="3" type="number" 
                 data-pid="${pid}" 
                 data-algorithm="${algorithm}"
+                style="min-width: 120px;"
                 step="1" min="0" placeholder="เวลารอรวม"/><div>`;
             return wtInputContainer;
         }
@@ -428,6 +550,8 @@
         }
 
         function showInvalidDrop(zone) {
+            const wrongCounter = document.getElementById(`${zone.dataset.zoneType}-wrong-counter`);
+            wrongCounter.textContent = parseInt(wrongCounter.textContent) + 1;
             zone.classList.add('border', 'border-danger');
             setTimeout(() => {
                 zone.classList.remove('border', 'border-danger');
@@ -484,7 +608,6 @@
         document.addEventListener('change', function (e) {
             // Handle changes to wait time inputs
             if (e.target.classList.contains('wait-time-input')) {
-                console.log('Wait time input changed');
                 const waitInput = e.target;
                 const pid = waitInput.dataset.pid;
                 const algorithm = waitInput.dataset.algorithm;
@@ -494,15 +617,17 @@
                     // Update the corresponding wait time in the data structure
                     const waitTimes = processRandomizer.waitTimes;
                     if (waitTimes[algorithm][pid] === value) {
-                        waitInput.classList.add('is-valid');
                     } else {
                         waitInput.classList.add('is-invalid');
+                        waitInput.classList.add('is-valid');
+                        const wrongCounter = document.getElementById(`${algorithm}-wrong-counter`);
+                        // add 1 to the wrong counter
+                        wrongCounter.textContent = parseInt(wrongCounter.textContent) + 1;
                     }
                 }
             }
             // Handle changes to average wait time inputs
             if (e.target.classList.contains('wait-time-avg-input')) {
-                console.log('Wait time average input changed');
                 const waitInput = e.target;
                 const algorithm = waitInput.dataset.algorithm;
                 const value = parseFloat(waitInput.value);
@@ -513,10 +638,26 @@
                         waitInput.classList.add('is-valid');
                     } else {
                         waitInput.classList.add('is-invalid');
+                        const wrongCounter = document.getElementById(`${algorithm}-wrong-counter`);
+                        // add 1 to the wrong counter
+                        wrongCounter.textContent = parseInt(wrongCounter.textContent) + 1;
                     }
                 }
             }
+            if (e.target.classList.contains('cpu-burst-input')) {
+                processRandomizer.updateCpuBurst(e.target);
+            }
+            if (e.target.classList.contains('priority-input')) {
+                processRandomizer.updatePriority(e.target);
+            }
         });
+        document.getElementById('add-process').addEventListener('click', function () {
+            processRandomizer.addProcess();
+        });
+        document.getElementById('remove-process').addEventListener('click', function () {
+            processRandomizer.removeProcess();
+        });
+
     </script>
 </body>
 
